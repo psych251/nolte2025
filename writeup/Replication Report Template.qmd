@@ -6,10 +6,14 @@ format:
   html:
     toc: true
     toc_depth: 3
+    code-fold: true
+execute:
+  echo: true
+  warning: false
+  message: false
 ---
 
 <!-- Replication reports should all use this template to standardize reporting across projects.  These reports will be public supplementary materials that accompany the summary report(s) of the aggregate results. -->
-
 
 
 ## Introduction
@@ -18,32 +22,37 @@ Links to github https://github.com/psych251/nolte2025
 
 Link to original paper https://github.com/psych251/nolte2025/tree/main/original_paper
 
-R-Pub link
-https://rpubs.com/kmwhitman/1477334
+Link to replication pre-registration https://osf.io/vqac6
 
-I chose to examine this study because it examines a key theme in my research: how does aging affect the processes by which we engage with information in order to make - or avoid - important decisions.  The study provides a variety of setting in which older and younger adults make decisions, including choosing a physician, a health insurance plan, housing, and purchasing a car. Additionally, the authors sought to understand whether affect or cognition might account for age-related differences in decision making and avoidance. Half of the subjects completed a writing intervention task designed to decrease decision-making avoidance. 
+Link to qualtrics pre-view (institution-only) https://stanforduniversity.qualtrics.com/jfe/preview/previewId/c95201f7-87f0-4334-b680-51b81b9dfe0d/SV_23sSEJsdGUUVJlk?Q_CHL=preview&Q_SurveyVersionID=current
+
+R-Pub link
+https://rpubs.com/kmwhitman/1482066
+
+Background: How does aging affect the processes by which we engage with information in order to make - or avoid - important decisions? Prior work shows that older adults are more likely to avoid decisions compared to younger adults. This work has been demonstrated in lab settings and naturalistic ones, with consequences including delayed medical care and end of life planning. Although the age difference itself is well documented, the mechanism by which these age differences occur is still largely unknown. Nolte and Lockenhoff's 2025 study, "What Factors are Associated with Age Differences in Intentional Decision Avoidance?" tested two kinds of explanation: cognitive load and affect. This study provides a variety of settings in which older and younger adults make decisions, including choosing a physician, choosing a health insurance plan, selecting housing, and purchasing a car. The authors sought to understand whether affect or cognition might account for differences in decision making and decision avoidance by measuring perceived cognitive load, as well as affective experiences before and after the decision-making. Half of the subjects completed a writing intervention task designed to decrease decision-making avoidance, as writing about one's options encourages active decision making and can raise choice satisfaction. 
 
 ## Methods
-The original paper consisted of two studies; here, we replicate Study 2 of the paper to examine whether a writing intervention might decrease avoidance. The study recruited 501 participants (448 via Qualrtics, 52 via laboratory participation). The final sample consisted of 479 participants aged 18-96, in which 51% of the sample identified as women and 65% of the sample identified as Non-Hispanic White. 
+The original paper consisted of two studies; here, we replicate Study 2 of the paper to examine whether a writing intervention might decrease avoidance. The study recruited 501 participants (448 via Qualtrics, 53 via laboratory participation). The final sample consisted of 479 participants aged 18-96, in which 51% of the sample identified as women and 65% of the sample identified as Non-Hispanic White. 
 
-Survey materials and data are accessible via the study's Open Science Framework pre-registration.
+Survey materials and data are accessible via the original study's Open Science Framework pre-registration.
+
 https://osf.io/7wupg/?view_only=1e7ee013faf040088d6665008d3e2aef
 
 ### Power Analysis
 
-Here, we aim to recruit approximately 40 particiants per cell (2 age groups (Young Adult - Older Adult) × 2 conditions (Intervention - No intervention); N = 160). This estimates a 96% power for the original control-condition effect (d = 0.85); at a standard 80% power, an effect of d = 0.63 is still detectable. We will test 1. age differences within condition (described above), the main effect of age across both conditions, and the main effect of intervention. Because the interaction would require testing n=620 participants total at 80% power, we wil not be testing for the age*condition interaction. 
+Here, we aim to recruit approximately 40 particiants per cell (2 age groups (Young Adult - Older Adult) × 2 conditions (Intervention - No intervention); N = 160). This estimates a 96% power for the original control-condition effect (d = 0.85); at a standard 80% power, an effect of d = 0.63 is still detectable. We will test age differences within condition, the main effect of age across both conditions, and the main effect of intervention. Because the interaction would require testing n=620 participants total at 80% power, we will not be testing for the age*condition interaction. 
 
 ### Planned Sample
-
-Size: 160 participants (40 per cell). Recruiting about 176 to allow for exclusions / drop outs. 
-Ages: Younger adults 18–35 and older adults 66 and older (to match the original's age-group definitions).
-Eligibility: Engligh-speaking U.S. residents, recruited through Prolific 
-Recruitment: Prolific, using two separate study recruitment postings (one for each age group). Condition is assigned randomly within age group by the embedded Qualtrics randomizer. 
-Compensation: Participants are paid $2 for an estimated 13 minute study (the equivalent of 9.23 hourly, below Prolific's recommended 26/hour compensation and above the federal minimum wage of 7.25 per hour.) For both studies (n=80, rate is 2/hr, cost = 213) the total cost is 426 USD. 
+Size: 160 participants (40 per cell). Recruiting about 176 to allow for exclusions / drop outs.
+Ages: Younger adults 18–35 and older adults 66 and older (to match the original’s age-group definitions). 
+Eligibility: English-speaking U.S. residents, recruited through Prolific 
+Recruitment: Prolific, using two separate study recruitment postings (one for each age group). Condition is assigned randomly within age group by the embedded Qualtrics randomizer.
+Compensation: Participants are paid $2 for an estimated 13 minute study (the equivalent of 9.23 hourly, below Prolific’s recommended 26/hour compensation and above the federal minimum wage of 7.25 per hour.) For both studies (n=80, rate is 2/participant, cost = 213) the total cost is 426 USD.
 
 ### Materials
 
 All materials come from the original Study 2 Qualtrics survey ("2023 Decision Avoidance II"), with the unrelated measures removed (see differences from original study section). 
+
 - Demographics: age, gender, U.S. residence, race/ethnic group, education (5 levels), household income (7 levels); year of birth as an age-consistency check.
 - Baseline affect: valence (1 = Very negative, 7 = Very positive) and arousal (1 = Very quiet/still, 7 = Very activated/aroused).
 - Goals and life position: growth vs. maintenance goals and information vs. affect goals (0–100 sliders, midpoint 50); perceived life position (0 = Birth, 100 = Death).
@@ -60,25 +69,133 @@ All materials come from the original Study 2 Qualtrics survey ("2023 Decision Av
 ### Procedure	
 
 The procedure is described as follows, in the words of the paper, "The survey assessed participants' demographic background, baseline affect, life goals, perceived life position, self-rated health and cognitive abilities, maximization tendencies, numeracy skills, and personality traits, in that order. Participants then responded to all four decision avoidance tasks in randomized order. The survey ended after participants reported their birth year". 
+
 The decision avoidance task was comprised of four scenarios (apartment, car, physician, health plan) in random order. Half of the participants are randomly assigned to a writing condition before and after selecting their decision, in which they respond to the prompt "Please write down what you like and dislike about each option" beside the option grid. 
 
 ### Analysis Plan
 
-Data are processed with the original authors' Study 2 script (Decision_Avoidance_2_Studies_2025 Updated N479.R). Here, we aim to examine whether 1. age differences in decision avoidance replicate from the original study, and 2. if the intervention drives differences in peri- and post-decisional affect and / or cognitive load. We examine age, decision avoidance across scenarios (0-4), affect, and cognition. 
+Data are processed based on the original authors' Study 2 script (Decision_Avoidance_2_Studies_2025 Updated N479.R). 
+
+**Here, the key statistic we aim to examine is the age difference in decisions avoided in the control condition (H1): Cohen's d, tested with a Wilcoxon rank-sum test (original younger vs. older adults: d = 0.85). ** Additionally, we examine if the intervention drives differences in peri- and post-decisional affect and / or cognitive load. We examine age, decision avoidance across scenarios (0-4), affect, and cognition. Changes made to the analysis from the original study are discussed below. 
 
 ### Differences from Original Study
 
-Due to budgeting constraints, we aim to recruit at the ends of the adult lifespan sample (ie, 18-35, and ages 66+) rather than a full lifespan sample including midlife. We chose to do this to see age effects across groups rather than as a continuous correlation. Similarly, due to the high amount of participants needed to analyze the intervention-age interaction in decicion-making avoidance, we aim to examine only the main effects of age and intervention condition on decision avoidance, rather than the interaction. Our sample will be collected entirely online, rather than as a blend of in-person and online data collection. The original study found no differences between online participants and in-lab participants, so we do not expect differences for this reason. Additionally, we ask participants less questions, as the original study included a larger battery of questions used in other studies/analysis. This may result in less fatigue for the participants, which may in turn affect decision avoidance. 
+Due to budgeting constraints, we aim to recruit at the ends of the adult lifespan sample (ie, 18-35, and ages 66+) rather than a full lifespan sample, which would include midlife. We chose to do this because we would expect to see stronger age effects between younger and older adults rather than as a continuous correlation. Similarly, due to the high amount of participants needed to analyze the intervention-age interaction in decision-making avoidance, we aim to examine only the main effects of age and intervention condition on decision avoidance. Our sample will be collected entirely online, rather than as a blend of in-person and online data collection. The original study found no differences between online participants and in-lab participants, so we do not expect our replication to meaningfully differ from the original study for reasons related to recruitment. Additionally, we ask participants less questions, as the original study included a larger battery of questions used in other studies/analysis. This may result in less fatigue for the participants, which may in turn affect decision avoidance. 
 
 ### Methods Addendum (Post Data Collection)
 
-You can comment this section out prior to final report with data collection.
+Study size, participant ages, and eligibility remained the same. Recruitment changed in two respects - YA participants dropped out of the intervention condition more often than the control condition; the final 11 YA participants were not randomized through Qualtrics into either condition, but were instead entered into the intervention condition. 
+Compensation: Both YAs and OAs took longer than originally estimated, which increased the cost needed for each study. Older adults (no exclusions) took an average of 18 minutes, 15 seconds, and were compensated at 2.50 while younger adults (no exclusions) took an average of 16 minutes, 29 seconds and were compensated 2.84. The original cost estimate of the study did not account for the Prolific system's administrative fees: this, combined with the longer participation times for both OAs and YAs, brought the total cost of the study to 726.07. 
 
-#### Actual Sample
-  Sample size, demographics, data exclusions based on rules spelled out in analysis plan
+#### Actual Sample - Apply Exclusions 
+
+```{r sample-setup}
+library(knitr)
+library(pwr)
+
+# Turn DA_Combine_and_Clean.Rmd into an R script (its text is kept as #' comments).
+# The next chunk shows that script and runs it; it builds d_all, d_inclusive and d_strict.
+combine_code <- file.path(tempdir(), "DA_Combine_and_Clean.R")
+invisible(xfun::Rscript_call(knitr::purl, list(normalizePath("DA_Combine_and_Clean.Rmd"),
+                             output = combine_code, documentation = 2, quiet = TRUE)))
+```
+
+```{r combine-and-clean}
+#| file: !expr combine_code
+#| eval: false
+#| code-summary: "Code: DA_Combine_and_Clean.Rmd"
+```
+
+```{r run-combine-and-clean}
+#| results: hide
+source(combine_code)
+```
+
+```{r participant-flow}
+# Participant flow
+prolific <- subset(d_all, !(excl %in% "01 Not a participant"))   # remove non-prolific pilots 
+assigned <- subset(prolific, !(excl %in% "02 Screened out"))     # screened out before being assigned condition 
+dnf      <- subset(assigned, excl %in% "03 Did not finish")
+finished <- subset(assigned, !(excl %in% "03 Did not finish"))
+n_dnf    <- table(dnf$Survey, dnf$Dec_Group)
+n_fin    <- table(finished$Survey, finished$Dec_Group)
+ya_min   <- tapply(finished$Duration_seconds[finished$Survey == "YA"] / 60,
+                   finished$Dec_Group[finished$Survey == "YA"], median)
+
+# Final samples
+n_inc <- table(d_inclusive$Survey, d_inclusive$Dec_Group) #less strict rules around exlcusions, following org. study 
+n_str <- table(d_strict$Survey, d_strict$Dec_Group) #additional exclusion, incl. recaptcha scores 
+
+# Percent of finishers removed by the strict rules
+pct_removed <- round(100 * (1 - table(d_strict$Survey) / table(finished$Survey)))
+
+# Power at d = 0.63 (two-sided alpha = .05), older vs younger: Control, Intervention, both pooled
+pow_inc <- round(100 * c(
+  pwr.t2n.test(n1 = n_inc["OA", "Control"],      n2 = n_inc["YA", "Control"],      d = .63)$power,
+  pwr.t2n.test(n1 = n_inc["OA", "Intervention"], n2 = n_inc["YA", "Intervention"], d = .63)$power,
+  pwr.t2n.test(n1 = sum(n_inc["OA", ]),          n2 = sum(n_inc["YA", ]),          d = .63)$power))
+pow_str <- round(100 * c(
+  pwr.t2n.test(n1 = n_str["OA", "Control"],      n2 = n_str["YA", "Control"],      d = .63)$power,
+  pwr.t2n.test(n1 = n_str["OA", "Intervention"], n2 = n_str["YA", "Intervention"], d = .63)$power,
+  pwr.t2n.test(n1 = sum(n_str["OA", ]),          n2 = sum(n_str["YA", ]),          d = .63)$power))
+```
+
+Data were collected on Prolific using separate survey copies for younger adults (YA, 18–35) and older adults (OA, 66+). Qualtrics exports held `r nrow(prolific)` Prolific responses (OA = `r sum(prolific$Survey == "OA")`, YA = `r sum(prolific$Survey == "YA")`). Of these, `r nrow(prolific) - nrow(assigned)` ended before assignment (no consent, outside the age range, not living in the U.S., or left early), leaving `r nrow(assigned)` participants assigned to a condition.
+
+Of these `r nrow(assigned)`, `r nrow(dnf)` did not finish (OA: `r n_dnf["OA", "Control"]` Control, `r n_dnf["OA", "Intervention"]` Intervention; YA: `r n_dnf["YA", "Control"]` Control, `r n_dnf["YA", "Intervention"]` Intervention). None of the unfinished responses answered all four choices, so the outcome could not be scored and these participants were excluded. Dropout was concentrated in the YA Intervention condition.
+
+In total, `r nrow(finished)` participants finished (OA: `r n_fin["OA", "Control"]` Control, `r n_fin["OA", "Intervention"]` Intervention; YA: `r n_fin["YA", "Control"]` Control, `r n_fin["YA", "Intervention"]` Intervention). We report two analysis samples, based on the exclusion criteria from the original study and additional criteria (including indications of copying and pasting, recaptcha scores, etc.) Differences were not found between the more inclusive and more restrictive inclusion criteria samples. 
+
+```{r exclusions-table}
+# Labels exactly as set in DA_Combine_and_Clean.Rmd
+tiers <- c("04 Failed Health_4", "05 Essays not own work", "06 Under 5 or over 100 min",
+           "07 Birth year ineligible", "08 Failed LN4", "09 Pasted own essay",
+           "10 Repeated or blank essay", "11 reCAPTCHA < 0.5", "12 Age vs birth year")
+excl_counts <- table(factor(finished$excl, levels = tiers), finished$Survey)
+# Check: every excluded finisher is counted (catches a mistyped label)
+stopifnot(sum(excl_counts) == sum(!is.na(finished$excl)))
+
+kable(data.frame(
+  Reason = c('Failed the "select Fair" attention check item (Health_4)',
+             "Essays not the participant's own work - speed and context issue",
+             "Under 5 or over 100 minutes",
+             "Birth year outside the eligible age range",
+             "Failed the attention check door-prize item (LN4)",
+             "Pasted repeat essays (their own words) across conditions",
+             "Repeated or blank essay",
+             "reCAPTCHA score below 0.5",
+             "Age and birth year differ by more than 1 year"),
+  `Excluded in` = rep(c("Both", "Strict only"), c(4, 5)),
+  OA = excl_counts[, "OA"],
+  YA = excl_counts[, "YA"],
+  check.names = FALSE), row.names = FALSE)
+```
+
+Final samples:
+
+```{r final-samples-table}
+final_samples <- cbind(rbind(n_inc, Total = colSums(n_inc)),
+                       rbind(n_str, Total = colSums(n_str)))
+colnames(final_samples) <- c("Inclusive: Control", "Inclusive: Intervention",
+                             "Strict: Control", "Strict: Intervention")
+kable(final_samples)
+```
+
+The inclusive sample has N = `r nrow(d_inclusive)` and the strict sample N = `r nrow(d_strict)`. The strict rules removed more YA than OA finishers (`r pct_removed["YA"]`% vs. `r pct_removed["OA"]`%), mainly through low reCAPTCHA scores and attention check errors in numeracy (LN4). At the smallest effect planned for (d = 0.63, two-sided α = .05), power is `r pow_inc[1]`% (inclusive) and `r pow_str[1]`% (strict) for the age difference in the Control condition, `r pow_inc[2]`% and `r pow_str[2]`% in the Intervention condition, and `r pow_inc[3]`% and `r pow_str[3]`% for the main effect of age.
 
 #### Differences from pre-data collection methods plan
-  Any differences from what was described as the original plan, or “none”.
+
+**Condition assignment for the last YAs.** More YAs dropped out of the Intervention condition, leading to a complete YA control sample and incomplete YA intervention sample. To fill YA Intervention within budget, the YA survey stopped randomizing on 4 December 2026 (14:13 MT) and assigned the 11 following participants after that to Intervention. These `r sum(d_inclusive$not_randomized)` YAs (`r sum(d_strict$not_randomized)` in the strict sample) were not randomly assigned, so we repeat the analyses without them as a robustness check.
+
+**Two exclusion samples instead of one.** The preregistration listed a single set of exclusion rules taken from the original script. 
+
+- Both samples apply the preregistered rules for not finishing or not consenting; previews, tests and duplicates; U.S. residence and age band (screened in the survey); Health_4; and taking over 100 minutes. Additionally, we excluded participants who included 
+  - Essays that were not the participant's own work: polished, AI-style text, or one scenario's essay pasted into the others. These were identified by reading the essays of everyone whose typing speed implied pasting (over 8 characters per second), before looking at their choices.
+  - A birth year placing the participant outside the eligible age range.
+
+- The strict sample applies every preregistered rule and also excludes pasted essays in the participant's own words between sections, repeated or blank essays, and reCAPTCHA scores below 0.5. The reCAPTCHA score is Qualtrics' bot-detection score, and 0.5 is Qualtrics' cutoff.
+
+**Sample size.** The stopping rule was 40 finishers per cell after exclusions. The inclusive sample met this rule, but the strict sample fails to in three cells: OA Intervention (`r n_str["OA", "Intervention"]`), YA Control (`r n_str["YA", "Control"]`) and YA Intervention (`r n_str["YA", "Intervention"]`).
 
 
 ## Results
@@ -86,36 +203,323 @@ You can comment this section out prior to final report with data collection.
 
 ### Data preparation
 
-Data preparation following the analysis plan.
-	
-```{r include=F}
-### Data Preparation
+The Qualtrics exports were anonymized before upload (`DA_Anonymize.Rmd`). IP addresses, location, recipient fields, and Prolific and Qualtrics IDs were removed. Each response received a new code (`resp_id`) and each Prolific account a separate code (`pid`). 
 
-#### Load Relevant Libraries and Functions
+`DA_Combine_and_Clean.Rmd` combines the OA and YA files (finished and unfinished), labels age group (`Survey` = OA or YA), and applies the exclusions above to create `d_inclusive` and `d_strict`.
 
-#### Import data
+The final YA export lacked the Control-condition columns, which was dropped after the YA survey was switched to Intervention-only. The Control condition columns were added. Responses were matched by ID, and all columns the two exports shared were identical.
 
-#### Data exclusion / filtering
+Scoring is based on the original authors' Study 2 script. The full analysis are run in `251_Full_Sample_Analysis.Rmd`, on both samples. Our scoring code reproduces the authors' scores when we used it to examine their original data, posted to their osf and therefore find it suitable to analyze new data for this replication project.  
 
-#### Prepare data for analysis - create columns etc.
+```{r run-analysis}
+# Turn 251_Full_Sample_Analysis.Rmd into an R script (its text is kept as #' comments).
+# The next chunk shows that script and runs it: scoring and all analyses.
+analysis_code <- file.path(tempdir(), "251_Full_Sample_Analysis.R")
+invisible(xfun::Rscript_call(knitr::purl, list(normalizePath("251_Full_Sample_Analysis.Rmd"),
+                             output = analysis_code, documentation = 2, quiet = TRUE)))
+```
+
+```{r full-analysis}
+#| file: !expr analysis_code
+#| eval: false
+#| code-summary: "Code: 251_Full_Sample_Analysis.Rmd"
+```
+
+```{r run-full-analysis}
+#| results: hide
+source(analysis_code)
+```
+
+```{r report-helpers}
+
+# Row names, so the text can pull cells from the summary table by name
+rownames(summary_table) <- c("n", "h1_d", "h1_p", "h1_in_ci", "h1_rs", "h1b_d", "h1b_p", "h1b_rs",
+                             "age_gap", "h4", "h5", "h6a_cog", "h6a_aff", "post", "post3")
+
+# Mean decisions avoided in the control condition, by age group
+m_inc  <- tapply(FIXED_CONTROL$Choice_avoided_total, FIXED_CONTROL$Survey, mean)
+m_str  <- tapply(FIXED_STRICT_CONTROL$Choice_avoided_total, FIXED_STRICT_CONTROL$Survey, mean)
+m_orig <- tapply(orig_yo_ctrl$Choice_avoided_total, orig_yo_ctrl$Age_group, mean)
+
+# Percent of control YAs who avoided no decisions
+ya_zero <- round(100 * mean(FIXED_CONTROL$Choice_avoided_total[FIXED_CONTROL$Survey == "YA"] == 0))
+
+# Number formatting for the text
+two  <- function(x) sprintf("%.2f", x)                               # 2 decimals, keeps trailing zeros: 2.50, not 2.5
+pval <- function(p) ifelse(p < .001, "< .001", sprintf("= %.3f", p))  # "< .001", or "= " and 3 decimals
+```
+
+### Descriptive statistics
+
+Mean scores by age group and condition, in both replication samples:
+
+```{r cell-means-table}
+# cell_means is built in 251_Full_Sample_Analysis.Rmd (section "Inclusive vs strict samples")
+kbl(cell_means, digits = 2, row.names = FALSE,
+    col.names = c("Sample", "Age group", "Condition", "Avoided (0-4)", "Peri load", "Peri affect",
+                  "Post affect", "Post affect (no arousal)", "n"),
+    caption = "Cell means, inclusive and strict samples") %>%
+  kable_classic(full_width = FALSE, html_font = "Times New Roman")
+```
+
+The table below recreates the Study 2 columns of the original article's Table 2, with both replication samples alongside. The original columns use the original's full lifespan sample (ages 18–96).
+
+```{r table2-report}
+# table2, sample_header and study_header are built in 251_Full_Sample_Analysis.Rmd (section "Table 2, recreated")
+kbl(table2, row.names = FALSE, align = "lcccccccccccc",
+    col.names = c("Variable", rep(c("M (SD) / n (%)", "r"), 6)),
+    caption = "Table 2 (recreated). Descriptive statistics and correlations with age, original vs. replication") %>%
+  kable_classic(full_width = FALSE, html_font = "Times New Roman") %>%
+  add_header_above(sample_header) %>%
+  add_header_above(study_header) %>%
+  pack_rows("Decision avoidance", 1, 5) %>%
+  pack_rows("Peri-decisional measures", 6, 7) %>%
+  pack_rows("Post-decisional measures", 8, 12) %>%
+  footnote(general = "r = Spearman correlation with age; point-biserial correlation for the four yes/no avoidance rows. Significance stars omitted. The published car, apartment and physician post-decisional rows leave out multivariate outliers (22, 12 and 19 participants) flagged before the authors abandoned outlier cleaning; no outlier cleaning is used here, so those rows differ from the published values by up to .02.",
+           general_title = "Note.", footnote_as_chunk = TRUE)
 ```
 
 ### Confirmatory analysis
 
-The analyses as specified in the analysis plan.  
+Results are given for the inclusive sample (results for the strict sample in parentheses). Effects are OAs minus YAs and intervention minus control.
 
-*Side-by-side graph with original graph is ideal here*
+```{r aim1-numbers}
+# Numbers for the Aim 1 paragraphs and the Discussion. No suffix = inclusive sample, _s = strict sample, _orig = original study. 
+
+# Mean decisions avoided (out of 4), control condition
+oa_m      <- two(m_inc["OA"])
+ya_m      <- two(m_inc["YA"])
+oa_m_s    <- two(m_str["OA"])
+ya_m_s    <- two(m_str["YA"])
+oa_m_orig <- two(m_orig["3 Older"])
+ya_m_orig <- two(m_orig["1 Younger"])
+
+# H1: Wilcoxon p, older vs. younger
+h1_p   <- pval(h1_inc_w$p.value)
+h1_p_s <- pval(h1_str_w$p.value)
+
+# H1: Cohen's d [95% CI], already formatted in summary_table
+h1_d      <- summary_table["h1_d", "Inclusive"]
+h1_d_s    <- summary_table["h1_d", "Strict"]
+h1_d_orig <- summary_table["h1_d", "Original"]
+
+# H1: Spearman correlation with age, control condition
+h1_rs      <- two(h1_inc_rs$estimate)
+h1_rs_s    <- two(h1_str_rs$estimate)
+h1_rs_orig <- two(orig_h1_rs$estimate)
+
+# H1: d alone, without the CI (used in the Discussion)
+h1_d_point      <- two(h1_inc_d$Cohens_d)
+h1_d_point_s    <- two(h1_str_d$Cohens_d)
+h1_d_point_orig <- two(orig_h1_d$Cohens_d)
+
+# H1b: Cohen's d [95% CI] and Wilcoxon p, intervention condition (the same test as H1)
+h1b_d      <- summary_table["h1b_d", "Inclusive"]
+h1b_d_s    <- summary_table["h1b_d", "Strict"]
+h1b_d_orig <- summary_table["h1b_d", "Original"]
+h1b_p      <- pval(h1b_inc_w$p.value)
+h1b_p_s    <- pval(h1b_str_w$p.value)
+
+# H1b: Spearman correlation with age, intervention condition (the statistic the original article reports)
+h1b_rs      <- two(h1b_inc_rs$estimate)
+h1b_rs_s    <- two(h1b_str_rs$estimate)
+h1b_rs_orig <- two(orig_h1b_rs$estimate)
+
+#Key Test / Outcome of Interest
+# H1c: age gap in decisions [95% CI], both conditions
+age_gap      <- summary_table["age_gap", "Inclusive"]
+age_gap_s    <- summary_table["age_gap", "Strict"]
+age_gap_orig <- summary_table["age_gap", "Original"]
+```
+
+
+**Key Variable of Interest / Outcome: Aim 1 - age differences in decision avoidance.** In the control condition (H1), older adults avoided more decisions than younger adults: M = `r oa_m` vs. `r ya_m` of 4 (`r oa_m_s` vs. `r ya_m_s`), Wilcoxon *p* `r h1_p` (`r h1_p_s`). The effect, *d* = `r h1_d` (`r h1_d_s`), is larger than in the original's younger and older adults, *d* = `r h1_d_orig`. The Spearman correlation with age was *r* = `r h1_rs` (`r h1_rs_s`), compared with `r h1_rs_orig` in the original's younger and older adults. The larger gap comes mostly from younger adults, who avoided fewer decisions than the original's younger adults (M = `r ya_m_orig`); `r ya_zero`% of our control-condition younger adults avoided none. Older adults were close to the original (M = `r oa_m_orig`). Interestingly, more YAs dropped out of the intervention condition. Rather than avoid a decision, YA participants may have chosen to exit the study early. However, this explanation is unsatisfactory, as age differences held in both the control and intervention group. 
+
+The age difference held in the intervention condition (H1b), *d* = `r h1b_d` (`r h1b_d_s`), Wilcoxon *p* `r h1b_p` (`r h1b_p_s`), original *d* = `r h1b_d_orig`. The Spearman correlation with age, the statistic the original article reports, was *r* = `r h1b_rs` (`r h1b_rs_s`) in the intervention condition and `r h1_rs` (`r h1_rs_s`) in the control condition, compared with `r h1b_rs_orig` and `r h1_rs_orig` in the original's younger and older adults. The age difference also held across both conditions (H1c): the age gap, in decisions, was `r age_gap` (`r age_gap_s`), original `r age_gap_orig`.
+
+```{r fig-h1}
+#| fig-width: 12
+#| fig-height: 4.5
+#| fig-cap: "Decisions avoided by age group and condition, original (younger and older adults only) and replication samples. Bars are means, error bars 95% CIs, dots participants."
+plot_original + plot_replication + plot_strict
+```
+
+```{r aim2-numbers}
+# Numbers for the Aim 2 list. No suffix = inclusive sample, _s = strict sample, _orig = original study.
+# Each is formatted as "estimate [95% CI]".
+est_ci <- function(m, row) sprintf("%.2f [%.2f, %.2f]", m[row, 1], m[row, 2], m[row, 3])
+
+# H4: intervention effect on avoidance, in decisions (condition term of the 2 x 2 model)
+h4      <- est_ci(inc_2x2_ci, 3)
+h4_s    <- est_ci(str_2x2_ci, 3)
+h4_orig <- est_ci(orig_2x2_ci, 3)
+
+# H5: age x condition, the change in the age gap, in decisions (interaction term)
+h5      <- est_ci(inc_2x2_ci, 4)
+h5_s    <- est_ci(str_2x2_ci, 4)
+h5_orig <- est_ci(orig_2x2_ci, 4)
+
+# H6a: condition with peri-decisional cognitive load (r)
+h6a_cog      <- summary_table["h6a_cog", "Inclusive"]
+h6a_cog_s    <- summary_table["h6a_cog", "Strict"]
+h6a_cog_orig <- summary_table["h6a_cog", "Original"]
+
+# H6a: condition with peri-decisional affect (r)
+h6a_aff      <- summary_table["h6a_aff", "Inclusive"]
+h6a_aff_s    <- summary_table["h6a_aff", "Strict"]
+h6a_aff_orig <- summary_table["h6a_aff", "Original"]
+
+# Condition with post-decisional affect (r); post_aff3 = the score without arousal
+post_aff      <- summary_table["post", "Inclusive"]
+post_aff_s    <- summary_table["post", "Strict"]
+post_aff_orig <- summary_table["post", "Original"]
+post_aff3     <- summary_table["post3", "Inclusive"]
+post_aff3_s   <- summary_table["post3", "Strict"]
+```
+
+**Aim 2: intervention effects (estimation only).** As preregistered, these are reported as estimates with 95% CIs. 
+
+- **Avoidance (H4).** The intervention changed avoidance by `r h4` decisions (`r h4_s`), original `r h4_orig`. Neither study shows that writing reduces avoidance.
+- **Age × condition (H5).** With the intervention, the age gap changed by `r h5` decisions (`r h5_s`), in comparison to the original estimate, `r h5_orig`; a negative value means a smaller gap. As discussed earlier, this study was not powered to test the age*intervention interaction. 
+- **Peri-decisional cognitive load (H6a).** *r* = `r h6a_cog` (`r h6a_cog_s`) between condition and load, weaker than the original `r h6a_cog_orig`.
+- **Peri-decisional affect (H6a).** *r* = `r h6a_aff` (`r h6a_aff_s`), close to the original `r h6a_aff_orig`. Higher scores mean less stress and anticipated regret while deciding.
+- **Post-decisional affect.** Condition was unrelated to post-decisional affect, *r* = `r post_aff` (`r post_aff_s`), or to the score without arousal, *r* = `r post_aff3` (`r post_aff3_s`), as in the original (`r post_aff_orig`).
+
+```{r fig-aim2}
+#| fig-width: 11
+#| fig-height: 4
+#| fig-cap: "Peri-decisional cognitive load, peri-decisional affect and post-decisional affect by condition and age group (inclusive sample). Boxes show medians and quartiles, dots participants."
+# The three plots are built in 251_Full_Sample_Analysis.Rmd (section "Plot")
+plot_load + plot_peri_affect + plot_post_affect
+```
+
+```{r summary-table-report}
+kbl(summary_table, row.names = FALSE, align = "lccc",
+    col.names = c("Analysis", "Original (younger and older only)", replication_label, strict_label),
+    caption = "Key estimates, original vs. inclusive and strict replication samples") %>%
+  kable_classic(full_width = FALSE, html_font = "Times New Roman") %>%
+  pack_rows("Aim 1: age differences in decision avoidance", 2, 9) %>%
+  pack_rows("Aim 2: intervention effects", 10, 15) %>%
+  footnote(general = "Correlations with condition are point-biserial (0 = control, 1 = intervention). 2 x 2 model terms use centered codes, so the age and condition terms are averaged over the other factor.",
+           general_title = "Note.", footnote_as_chunk = TRUE)
+```
 
 ### Exploratory analyses
 
-Any follow-up analyses desired (not required).  
+```{r exploratory-stats}
+# Exploratory statistics cited below, control condition: inclusive, then strict (_s)
+# H2a: avoidance with peri-decisional load and affect (Spearman)
+h2a_cog   <- cor.test(FIXED_CONTROL$Choice_avoided_total, FIXED_CONTROL$Peri_Cognition, method = "spearman")
+h2a_aff   <- cor.test(FIXED_CONTROL$Choice_avoided_total, FIXED_CONTROL$Peri_Affect_rev, method = "spearman")
+h2a_cog_s <- cor.test(FIXED_STRICT_CONTROL$Choice_avoided_total, FIXED_STRICT_CONTROL$Peri_Cognition, method = "spearman")
+h2a_aff_s <- cor.test(FIXED_STRICT_CONTROL$Choice_avoided_total, FIXED_STRICT_CONTROL$Peri_Affect_rev, method = "spearman")
+
+# H2b: age with peri-decisional load and affect (Spearman)
+h2b_cog   <- cor.test(FIXED_CONTROL$Age, FIXED_CONTROL$Peri_Cognition, method = "spearman")
+h2b_aff   <- cor.test(FIXED_CONTROL$Age, FIXED_CONTROL$Peri_Affect_rev, method = "spearman")
+# Original control condition, all ages (as in the published Table 2)
+h2b_orig_cog <- cor(orig_ctrl$Age, orig_ctrl$Peri_Cognition, method = "spearman", use = "complete.obs")
+h2b_orig_aff <- cor(orig_ctrl$Age, orig_ctrl$Peri_Affect_rev, method = "spearman", use = "complete.obs")
+
+# H2c and H6b: standardized coefficients (beta) and p values
+h2c_b   <- lm.beta(Choice_on_age_peri2)$standardized.coefficients
+h2c_p   <- summary(Choice_on_age_peri2)$coefficients[, 4]
+h2c_b_s <- lm.beta(Choice_on_age_peri2_s)$standardized.coefficients
+h2c_p_s <- summary(Choice_on_age_peri2_s)$coefficients[, 4]
+h6b_b   <- lm.beta(Avoidance_oncondition)$standardized.coefficients
+h6b_p   <- summary(Avoidance_oncondition)$coefficients[, 4]
+h6b_b_s <- lm.beta(Avoidance_oncondition_s)$standardized.coefficients
+h6b_p_s <- summary(Avoidance_oncondition_s)$coefficients[, 4]
+
+# H3: smallest p of any term (age, avoidance, age x avoidance) across the four scenario models
+h3_min_p   <- min(summary(Affect_on_age_choice_car2)$coefficients[-1, 4],
+                  summary(Affect_on_age_choice_apart2)$coefficients[-1, 4],
+                  summary(Affect_on_age_choice_phys2)$coefficients[-1, 4],
+                  summary(Affect_on_age_choice_insu2)$coefficients[-1, 4])
+h3_min_p_s <- min(summary(Affect_on_age_choice_car2_s)$coefficients[-1, 4],
+                  summary(Affect_on_age_choice_apart2_s)$coefficients[-1, 4],
+                  summary(Affect_on_age_choice_phys2_s)$coefficients[-1, 4],
+                  summary(Affect_on_age_choice_insu2_s)$coefficients[-1, 4])
+
+# H3a: avoidance with total post-decisional affect (Spearman)
+h3a   <- cor.test(FIXED_CONTROL$Choice_avoided_total, FIXED_CONTROL$Post_Affect, method = "spearman")
+h3a_s <- cor.test(FIXED_STRICT_CONTROL$Choice_avoided_total, FIXED_STRICT_CONTROL$Post_Affect, method = "spearman")
+
+# Robustness: without the YAs who were not randomized
+rob_h1b   <- cohens_d(Choice_avoided_total ~ Age_group_OY, data = subset(FIXED_RAND, Dec_Group == "Intervention"))
+rob_h1b_s <- cohens_d(Choice_avoided_total ~ Age_group_OY, data = subset(FIXED_STRICT_RAND, Dec_Group == "Intervention"))
+
+# ---- The same numbers formatted for the text: _rho = Spearman's rho, _b = beta, _p = p value ----
+# H2a: avoidance with load (cog) and with affect (aff)
+h2a_cog_rho   <- two(h2a_cog$estimate)
+h2a_cog_p     <- pval(h2a_cog$p.value)
+h2a_cog_rho_s <- two(h2a_cog_s$estimate)
+h2a_cog_p_s   <- pval(h2a_cog_s$p.value)
+h2a_aff_rho   <- two(h2a_aff$estimate)
+h2a_aff_p     <- pval(h2a_aff$p.value)
+h2a_aff_rho_s <- two(h2a_aff_s$estimate)
+h2a_aff_p_s   <- pval(h2a_aff_s$p.value)
+
+# H2b: age with load and with affect
+h2b_cog_rho      <- two(h2b_cog$estimate)
+h2b_cog_p        <- pval(h2b_cog$p.value)
+h2b_aff_rho      <- two(h2b_aff$estimate)
+h2b_aff_p        <- pval(h2b_aff$p.value)
+h2b_cog_rho_orig <- two(h2b_orig_cog)
+h2b_aff_rho_orig <- two(h2b_orig_aff)
+
+# H2c: age and load predicting avoidance, with load and affect in the model
+h2c_age_b    <- two(h2c_b["Age"])
+h2c_age_p    <- pval(h2c_p["Age"])
+h2c_age_b_s  <- two(h2c_b_s["Age"])
+h2c_age_p_s  <- pval(h2c_p_s["Age"])
+h2c_load_b   <- two(h2c_b["Peri_Cognition"])
+h2c_load_p   <- pval(h2c_p["Peri_Cognition"])
+h2c_load_b_s <- two(h2c_b_s["Peri_Cognition"])
+h2c_load_p_s <- pval(h2c_p_s["Peri_Cognition"])
+
+# H3a: avoidance with post-decisional affect; H3b: smallest p in the scenario models
+h3a_rho         <- two(h3a$estimate)
+h3a_p           <- pval(h3a$p.value)
+h3a_rho_s       <- two(h3a_s$estimate)
+h3a_p_s         <- pval(h3a_s$p.value)
+h3_smallest_p   <- sprintf("%.3f", h3_min_p)    
+h3_smallest_p_s <- sprintf("%.3f", h3_min_p_s)
+
+# H6b: condition (cond) and load predicting avoidance, both conditions
+h6b_cond_b   <- two(h6b_b["Dec_Group_numeric"])
+h6b_cond_p   <- pval(h6b_p["Dec_Group_numeric"])
+h6b_load_b   <- two(h6b_b["Peri_Cognition"])
+h6b_load_p   <- pval(h6b_p["Peri_Cognition"])
+h6b_load_b_s <- two(h6b_b_s["Peri_Cognition"])
+h6b_load_p_s <- pval(h6b_p_s["Peri_Cognition"])
+
+# Robustness: without the YAs who were not randomized
+n_not_rand <- sum(FIXED$not_randomized %in% TRUE)
+rob_d      <- two(rob_h1b$Cohens_d)
+rob_d_s    <- two(rob_h1b_s$Cohens_d)
+rob_gap    <- two(coef(h1c_inc_rand)["Older_c"])
+rob_gap_s  <- two(coef(h1c_str_rand)["Older_c"])
+```
+
+These tests follow the original hypotheses H2, H3 and H6b and are run in the control condition unless noted. They were not preregistered as confirmatory. The *p* values are not corrected for multiple tests - this is because the original script did not apply multiple-comparison corrections, and the goal of the replication was to compare outcomes using the same analysis methodology. We also did not pre-register multiple comparisons. 
+
+- **Peri-decisional measures and avoidance (H2a).** Participants who avoided more reported higher cognitive load, ρ = `r h2a_cog_rho`, *p* `r h2a_cog_p` (`r h2a_cog_rho_s`, *p* `r h2a_cog_p_s`), and more negative peri-decisional affect, ρ = `r h2a_aff_rho`, *p* `r h2a_aff_p` (`r h2a_aff_rho_s`, *p* `r h2a_aff_p_s`).
+- **Age and peri-decisional measures (H2b).** Age was not related to load, ρ = `r h2b_cog_rho`, *p* `r h2b_cog_p`, or affect, ρ = `r h2b_aff_rho`, *p* `r h2b_aff_p`, as in the original control condition across all ages (ρ = `r h2b_cog_rho_orig` and `r h2b_aff_rho_orig`).
+- **Do peri-decisional measures account for the age effect? (H2c).** With load and affect in the model, age still predicted avoidance, β = `r h2c_age_b`, *p* `r h2c_age_p` (`r h2c_age_b_s`, *p* `r h2c_age_p_s`), so they do not account for it. Load had a smaller effect of its own, β = `r h2c_load_b`, *p* `r h2c_load_p` (`r h2c_load_b_s`, *p* `r h2c_load_p_s`).
+- **Avoidance and post-decisional affect (H3a, H3b).** Across the whole control condition, participants who avoided more felt better afterwards, ρ = `r h3a_rho`, *p* `r h3a_p` (`r h3a_rho_s`, *p* `r h3a_p_s`). In the per-scenario models, no term reached significance (smallest *p* = `r h3_smallest_p`; `r h3_smallest_p_s`), so there is no evidence that avoidance improves affect more for older adults. As in the original, age is not centered in these models, so the avoidance term is its effect at age 0.
+- **Do peri-decisional measures account for the intervention effect? (H6b, both conditions).** Condition did not predict avoidance with load and affect in the model, β = `r h6b_cond_b`, *p* `r h6b_cond_p`, but load did, β = `r h6b_load_b`, *p* `r h6b_load_p` (`r h6b_load_b_s`, *p* `r h6b_load_p_s`). With no intervention effect on avoidance, there is nothing for the peri-decisional measures to account for.
+- **Robustness.** Without the `r n_not_rand` YAs who were not randomized, the intervention-condition age difference was *d* = `r rob_d` (`r rob_d_s`) and the age gap across conditions `r rob_gap` decisions (`r rob_gap_s`), essentially unchanged.
 
 ## Discussion
 
-### Summary of Replication Attempt
+### Summary of Replication Attempt - Interpretation and Conclusion 
 
-Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.  
+The primary confirmatory result (age differences in decision avoidance) replicated. In the control condition, older adults avoided more decisions than younger adults in both the inclusive and strict samples, replicating the effect found in H1b, with an effect (*d* = `r h1_d_point`; `r h1_d_point_s`), larger than the original's (`r h1_d_point_orig`). The age difference also replicated in the intervention condition (H1b) and in the combined sample (comparing OAs and YAs across conditions). The two exclusion samples led to the same conclusions.
 
-### Commentary
+The writing intervention did not reduce decision avoidance, in this study or in the original, and did not change post-decisional affect. Its only possible benefit was slightly more positive peri-decisional affect, close in size to the original estimate. Cognitive load while deciding was linked to avoidance, but neither load nor affect differed by age, and controlling for them left the age effect unchanged. As in the original, the peri-decisional measures do not explain why older adults avoid more.
 
-Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt.  None of these need to be long.
+Here, we used the younger and older adults from the original study as the comparison group, so our (intentional) extreme-groups design is better compared than if we used the original study's full lifespan sample. The difference comes mostly from younger adults, who chose an option in almost every scenario. This could be because we used a shorter survey which would induce less fatigue. The younger adults who were not randomized (n=11) do not explain it, since the results with/ without them are unchanged.
+
+**Limitations.** The strict sample has fewer than 40 participants in three cells. The age × condition interaction was not powered and is reported as an estimate only. The exploratory tests are uncorrected for multiple comparisons.
+

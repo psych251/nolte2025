@@ -1,0 +1,95 @@
+---
+title: "Anonymize Qualtrics Exports"
+subtitle: "Decision Avoidance Study 2 replication (Nolte & Löckenhoff, 2025)"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+Run locally to anonymize files before upload to github for reproducibility 
+
+```{r packages}
+library(readr)
+library(dplyr)
+```
+
+# Import
+
+Imported complete and incomplete files to see if anything differed between those finishing the study and those dropping out. YAs dropped out at a higher rate, requiring an intervention only block of recruitment. Because of this, we need to integrate the full sample from Dec 2nd back into the dataset. 
+
+```{r import}
+oa_c <- read_csv("../raw data/DA_OAs_Completed.csv",  col_types = cols(.default = "c"))
+oa_i <- read_csv("../raw data/DA_OAs_Incomplete.csv", col_types = cols(.default = "c"))
+ya_c <- read_csv("../raw data/DA_YAs_Completed..csv", col_types = cols(.default = "c"))
+ya_i <- read_csv("../raw data/DA_YAs_Incomplete.csv", col_types = cols(.default = "c"))
+ya_dec2 <- read_csv("../Decision+Avoidance+Replication+-+YAs_December+2,+2026_21.14.csv",
+                    col_types = cols(.default = "c"))
+```
+
+# Code lists
+
+Built from data rows only (without rows 1-2).
+
+```{r codes}
+oa_rows <- rbind(oa_c[-(1:2), c("ResponseId", "StartDate")], oa_i[-(1:2), c("ResponseId", "StartDate")])
+ya_rows <- rbind(ya_c[-(1:2), c("ResponseId", "StartDate")], ya_i[-(1:2), c("ResponseId", "StartDate")])
+
+oa_ids  <- oa_rows$ResponseId[order(oa_rows$StartDate)]
+ya_ids  <- ya_rows$ResponseId[order(ya_rows$StartDate)]
+
+all_rows <- rbind(oa_c[-(1:2), c("PROLIFIC_PID", "StartDate")], oa_i[-(1:2), c("PROLIFIC_PID", "StartDate")], ya_c[-(1:2), c("PROLIFIC_PID", "StartDate")], ya_i[-(1:2), c("PROLIFIC_PID", "StartDate")])
+
+pids      <- unique(na.omit(all_rows$PROLIFIC_PID[order(all_rows$StartDate)]))
+
+pid_codes <- ifelse(endsWith(pids, "b06b"), "TEAM", 
+                    sprintf("P%03d", seq_along(pids)))  # b06b = team preview ID
+
+# Header cells for the new columns (row 1 = label, row 2 = ImportId)
+resp_hdr <- c("Anonymous response code", '{"ImportId":"resp_id"}')
+pid_hdr  <- c("Anonymous Prolific code", '{"ImportId":"pid"}')
+```
+
+# Assign codes
+
+```{r assign}
+oa_c$resp_id <- c(resp_hdr, sprintf("OA_%03d", match(oa_c$ResponseId[-(1:2)], oa_ids)))
+oa_i$resp_id <- c(resp_hdr, sprintf("OA_%03d", match(oa_i$ResponseId[-(1:2)], oa_ids)))
+ya_c$resp_id <- c(resp_hdr, sprintf("YA_%03d", match(ya_c$ResponseId[-(1:2)], ya_ids)))
+ya_i$resp_id <- c(resp_hdr, sprintf("YA_%03d", match(ya_i$ResponseId[-(1:2)], ya_ids)))
+ya_dec2$resp_id <- c(resp_hdr, sprintf("YA_%03d", match(ya_dec2$ResponseId[-(1:2)], ya_ids)))
+
+oa_c$pid <- c(pid_hdr, pid_codes[match(oa_c$PROLIFIC_PID[-(1:2)], pids)])
+oa_i$pid <- c(pid_hdr, pid_codes[match(oa_i$PROLIFIC_PID[-(1:2)], pids)])
+ya_c$pid <- c(pid_hdr, pid_codes[match(ya_c$PROLIFIC_PID[-(1:2)], pids)])
+ya_i$pid <- c(pid_hdr, pid_codes[match(ya_i$PROLIFIC_PID[-(1:2)], pids)])
+```
+
+# Drop identifying columns and write
+
+```{r write}
+drop <- c("IPAddress", 
+          "LocationLatitude", 
+          "LocationLongitude", 
+          "RecipientLastName", 
+          "RecipientFirstName",
+          "RecipientEmail",
+          "ExternalReference",
+          "ResponseId", 
+          "PROLIFIC_PID", 
+          "STUDY_ID", 
+          "SESSION_ID",
+          "Create New Field or Choose From Dropdown...")   # empty field 
+
+dir.create("data", showWarnings = FALSE)
+write_csv(select(oa_c, resp_id, pid, everything(), -any_of(drop)), "data/DA_OAs_Completed-anon.csv",  na = "")
+write_csv(select(oa_i, resp_id, pid, everything(), -any_of(drop)), "data/DA_OAs_Incomplete-anon.csv", na = "")
+write_csv(select(ya_c, resp_id, pid, everything(), -any_of(drop)), "data/DA_YAs_Completed-anon.csv",  na = "")
+write_csv(select(ya_i, resp_id, pid, everything(), -any_of(drop)), "data/DA_YAs_Incomplete-anon.csv", na = "")
+
+# YA Control columns only (Control rows of the 2 Dec export), joined back by resp_id on import
+ya_ctrl <- ya_dec2[c(1, 2, which(ya_dec2$Dec_Group == "Control")), ]
+write_csv(select(ya_ctrl, resp_id, Dec_Group, matches("_C_|_C$"), FL_294_DO),
+          "data/DA_YAs_Control_Dec2-anon.csv", na = "")
+```

@@ -1,0 +1,177 @@
+---
+title: "Combine and Clean"
+subtitle: "Decision Avoidance Study 2 replication (Nolte & Löckenhoff, 2025)"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+Combines the anonymized OA and YA exports. Then we build datasets with strict versus broad exclusion criteria 
+
+- `d_all`: data set that includes everyone 
+- `d_inclusive`: drops exclusion criteria 1-7 (not a participant, no usable data, or  non-effort)
+- `d_strict`: also drops criteria 8-12 (quality flags; attention check LN4 rule)
+
+| Tier | Reason | Inclusive | Strict |
+|---|---|---|---|
+| 01 | Not a participant (preview, Pilot A, team) | drop | drop |
+| 02 | Screened out before a condition | drop | drop |
+| 03 | Did not finish (DV cannot be scored) | drop | drop |
+| 04 | Failed Health_4 | drop | drop |
+| 05 | Essays not own work | drop | drop |
+| 06 | Under 5 or over 100 min | drop | drop |
+| 07 | Birth year outside eligible ages | drop | drop |
+| 08 | Failed LN4 | keep | drop |
+| 09 | Pasted own essay | keep | drop |
+| 10 | Repeated or blank essay | keep | drop |
+| 11 | reCAPTCHA < 0.5 | keep | drop |
+| 12 | Age vs birth year (still eligible) | keep | drop |
+
+```{r packages}
+library(readr)
+library(plyr) 
+```
+
+# Import
+
+Rows 1-2 of each file are the Qualtrics label and ImportId rows.
+
+```{r import}
+oa_c    <- read_csv("../data/DA_OAs_Completed-anon.csv",  col_types = cols(.default = "c"))[-(1:2), ]
+oa_i    <- read_csv("../data/DA_OAs_Incomplete-anon.csv", col_types = cols(.default = "c"))[-(1:2), ]
+ya_c    <- read_csv("../data/DA_YAs_Completed-anon.csv",  col_types = cols(.default = "c"))[-(1:2), ]
+ya_i    <- read_csv("../data/DA_YAs_Incomplete-anon.csv", col_types = cols(.default = "c"))[-(1:2), ]
+ya_ctrl <- read_csv("../data/DA_YAs_Control_Dec2-anon.csv", col_types = cols(.default = "c"))[-(1:2), ]
+```
+
+The final YA export lost the Control columns when the survey went Intervention-only. 
+Here the data is combined with the 2 Dec export (with all 50 YA Control completes).
+
+```{r restore}
+ctrl_cols <- setdiff(names(ya_ctrl), c("resp_id", "Dec_Group"))
+ya_c[, ctrl_cols] <- ya_ctrl[match(ya_c$resp_id, ya_ctrl$resp_id), ctrl_cols]
+```
+
+# Combine OAs and YAs, label age group
+
+```{r combine}
+oa_c$Survey <- "OA"; oa_i$Survey <- "OA"; ya_c$Survey <- "YA"; ya_i$Survey <- "YA"
+d_all <- rbind.fill(oa_c, oa_i, ya_c, ya_i)
+
+d_all$Duration_seconds <- as.numeric(d_all$`Duration (in seconds)`)
+d_all$Age              <- as.numeric(d_all$Age)
+d_all$Year_of_birth    <- as.numeric(d_all$Year_of_birth)
+d_all$recaptcha        <- as.numeric(d_all$Q_RecaptchaScore)
+d_all$LN4_num          <- as.numeric(gsub(",", "", d_all$LN4))   # "1,000" passes, as in Nolte
+d_all$start            <- as.POSIXct(d_all$StartDate, tz = "America/Denver") #tz is timezone
+```
+
+# Flags
+
+```{r flags}
+# Choices answered (the DV is avoidance summed over all 4 scenarios)
+d_all$n_choices <- rowSums(!is.na(d_all[, c("Apart_Choice_I", "Car_Choice_I", "Phys_Choice_I", "Insu_Choice_I",
+                                             "Apart_Choice_C", "Car_Choice_C", "Phys_Choice_C", "Insu_Choice_C")]))
+
+# Essay typing speed, characters per second on each writing page (> 8 = pasted)
+cps_apart <- nchar(d_all$Apart_Write_I) / as.numeric(d_all$`Apart_Matrix_2s_I_Page Submit`)
+cps_car   <- nchar(d_all$Car_Write_I)   / as.numeric(d_all$`Car_Matrix_2s_I_Page Submit`)
+cps_phys  <- nchar(d_all$Phys_Write_I)  / as.numeric(d_all$`Phys_Matrix_2s_I_Page Submit`)
+cps_insu  <- nchar(d_all$Insu_Write_I)  / as.numeric(d_all$`Insu_Matrix_2s_I_Page Submit`)
+d_all$pasted <- (pmax(cps_apart, cps_car, cps_phys, cps_insu, na.rm = TRUE) > 8) %in% TRUE
+
+# Pasted essays, read by hand (choices not viewed). Not the participant's own writing:
+#   OA_057, YA_040, YA_130: AI-style text (attributes reworded, one template throughout used on all 4 essays)
+#   YA_131: the Insurance essay pasted into the Car and Physician boxes
+# The other pasted essays (YA_072, YA_119) are scenario-specific and in the person's own style 
+#(likely drafted elsewhere or reused their own wording), so they remain included 
+
+not_own <- c("OA_057", "YA_040", "YA_130", "YA_131")
+
+# Same essay repeated (any two of the four identical, ignoring case and punctuation) or left blank
+e_apart <- tolower(gsub("[^A-Za-z]", "", d_all$Apart_Write_I))
+e_car   <- tolower(gsub("[^A-Za-z]", "", d_all$Car_Write_I))
+e_phys  <- tolower(gsub("[^A-Za-z]", "", d_all$Phys_Write_I))
+e_insu  <- tolower(gsub("[^A-Za-z]", "", d_all$Insu_Write_I))
+d_all$essay_repeat <- (e_apart == e_car | e_apart == e_phys | e_apart == e_insu |
+                       e_car == e_phys | e_car == e_insu | e_phys == e_insu) %in% TRUE
+d_all$essay_blank  <- d_all$Dec_Group %in% "Intervention" &
+  (is.na(d_all$Apart_Write_I) | is.na(d_all$Car_Write_I) | is.na(d_all$Phys_Write_I) | is.na(d_all$Insu_Write_I))
+
+# Eligible ages, and age implied by birth year (2026 - birth year = age or age + 1)
+d_all$age_min <- ifelse(d_all$Survey == "OA", 66, 18)
+d_all$age_max <- ifelse(d_all$Survey == "OA", 120, 35)
+d_all$yob_age <- 2026 - d_all$Year_of_birth
+
+# YAs who started after the YA survey stopped randomizing (4 Dec, 14:13 MT): kept in both samples;
+# drop them as a robustness check to see if there is something different about being added to intervention only 
+d_all$not_randomized <- d_all$Survey == "YA" & d_all$start >= as.POSIXct("2026-12-04 14:13", tz = "America/Denver")
+```
+
+# Exclusion tiers (first match only)
+
+```{r tiers}
+d_all$excl <- NA
+
+# 01 Not a participant: Qualtrics previews, Pilot A (Sept), the team's Prolific preview ID
+d_all$excl[is.na(d_all$excl) & (d_all$DistributionChannel != "anonymous" | 
+                                  d_all$start < as.POSIXct("2026-11-30", tz = "America/Denver") |
+                                  d_all$pid %in% "TEAM")] <- "01 Not a participant"
+# 02 Screened out before a condition (no consent, age, not in US): no study data
+d_all$excl[is.na(d_all$excl) & is.na(d_all$Dec_Group)] <- "02 Screened out"
+# 03 Did not finish. No unfinished response answered all 4 choices, so the DV cannot be scored
+d_all$excl[is.na(d_all$excl) & (d_all$Finished != "True" | d_all$n_choices < 4)] <- "03 Did not finish"
+# 04 Failed Health_4 ("select Fair"): instructed-response check, so a miss means not reading. 
+d_all$excl[is.na(d_all$excl) & !(d_all$Health_4 %in% "Fair")] <- "04 Failed Health_4"
+# 05 Essays not their own work: the writing manipulation was not done by the participant
+d_all$excl[is.na(d_all$excl) & d_all$resp_id %in% not_own] <- "05 Essays not own work"
+# 06 Under 5 or over 100 minutes. Proposal rule (none)
+d_all$excl[is.na(d_all$excl) & (d_all$Duration_seconds < 300 | d_all$Duration_seconds > 6000)] <- "06 Under 5 or over 100 min"
+# 07 Birth year puts them outside the eligible age range: not the target population
+d_all$excl[is.na(d_all$excl) & (d_all$yob_age - 1 > d_all$age_max | d_all$yob_age < d_all$age_min) %in% TRUE] <- "07 Birth year ineligible"
+nrow(d_all) #241 
+
+# --- Inclusive sample stops here; strict also applies 08-12 ---
+# 08 Failed LN4 (door-prize question). Proposal and original rule, but a numeracy item: misses can be
+#    honest arithmetic errors by people who otherwise put in effort
+d_all$excl[is.na(d_all$excl) & !(d_all$LN4_num %in% 1000)] <- "08 Failed LN4"
+# 09 Pasted essays that are their own, scenario-specific writing
+d_all$excl[is.na(d_all$excl) & d_all$pasted] <- "09 Pasted own essay"
+# 10 Same essay repeated or an essay left blank: low effort on the manipulation
+d_all$excl[is.na(d_all$excl) & (d_all$essay_repeat | d_all$essay_blank)] <- "10 Repeated or blank essay"
+# (No relative-speed rule: not preregistered, and the 5-minute rule (06) already covers speeding)
+# 11 reCAPTCHA below 0.5 (Qualtrics bot-detection score; 0.5 is Qualtrics' cutoff): possible bot,
+#    but VPNs and privacy browsers also lower it
+d_all$excl[is.na(d_all$excl) & d_all$recaptcha < 0.5] <- "11 reCAPTCHA < 0.5"
+# 12 Age and birth year differ by more than 1 year but both eligible: likely a typo (the original excluded these)
+d_all$excl[is.na(d_all$excl) & !abs(d_all$yob_age - d_all$Age) %in% 0:1] <- "12 Age vs birth year"
+
+d_all$tier <- as.numeric(substr(d_all$excl, 1, 2))
+
+```
+
+# The two samples
+
+```{r samples}
+d_inclusive <- subset(d_all, is.na(tier) | tier >= 8) 
+nrow(d_inclusive) #185 
+d_strict    <- subset(d_all, is.na(tier))
+nrow(d_strict) #146 
+
+# Checks: one response per person, all 4 choices answered, no YA Control after the move to intervention only 
+stopifnot(!anyDuplicated(d_inclusive$pid), all(d_inclusive$n_choices == 4),
+          !any(d_all$not_randomized & d_all$Dec_Group %in% "Control"))
+```
+
+# Summary
+
+```{r summary}
+table(Reason = d_all$excl, Survey = d_all$Survey, useNA = "ifany")    # NA = kept by both
+table(Dec_Group = d_all$Dec_Group[d_all$excl %in% "03 Did not finish"],
+      Survey = d_all$Survey[d_all$excl %in% "03 Did not finish"])     # dropouts by condition
+addmargins(table(Inclusive = d_inclusive$Survey, d_inclusive$Dec_Group))
+addmargins(table(Strict = d_strict$Survey, d_strict$Dec_Group))
+c(inclusive = sum(d_inclusive$not_randomized), strict = sum(d_strict$not_randomized))  # YA not randomized
+```
